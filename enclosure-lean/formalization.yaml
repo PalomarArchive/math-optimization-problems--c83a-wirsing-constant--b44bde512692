@@ -7,8 +7,10 @@ project:
     Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization of
     ErdosC83a.wirsing_constant_enclosure for teorth/optimizationproblems
     constant 83a (the Wirsing constant), proving two explicit 221-decimal-digit
-    rational bounds with wirsingHi - wirsingLo = 10^(-221) (compared with the
-    cited error radius +/- 10^(-175), width 2 * 10^(-175), of Nisoli [GKW2026]):
+    rational bounds with wirsingHi - wirsingLo = 10^(-221) (narrowing Nisoli's
+    [GKW2026] tighter §5.4 enclosure of width 10^(-175), radius 5 * 10^(-176),
+    by 46 orders of magnitude; Theorem 1.1 of [GKW2026] gives radius 10^(-175),
+    width 2 * 10^(-175)):
     (1) conditionally, for every already-given C^1([0, 1]) eigenpair
     (f, -lambda) of the Gauss-Kuzmin-Wirsing transfer operator whose Wirsing
     derivative ((1 + x) f(x))' is continuous, nonnegative, and not identically
@@ -86,7 +88,7 @@ sources:
     location: "https://arxiv.org/abs/2602.19435"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Cited 175-digit certified spectral enclosure (+/- 10^-175) for the Wirsing constant ([GKW2026]), used here as a direct numerical comparison benchmark."
+    note: "Cited 175-digit certified spectral enclosure for the Wirsing constant ([GKW2026]), giving radius 10^-175 (width 2 * 10^-175) in Theorem 1.1 and tightening to radius 5 * 10^-176 (width 10^-175) in §5.4; our width 10^-221 narrows the tighter §5.4 interval by 46 orders of magnitude."
   - title: "A precise computation of the Gauss-Kuzmin-Wirsing constant"
     authors:
       - "Keith M. Briggs"
