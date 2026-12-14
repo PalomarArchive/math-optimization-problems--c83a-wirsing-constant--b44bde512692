@@ -1,6 +1,6 @@
 # Wirsing Constant 221-Digit Enclosure (`C_83a`)
 
-Lean 4.36.0 (`Mathlib v4.36.0`) formalization of `ErdosC83a.wirsing_constant_enclosure` for [`teorth/optimizationproblems` constant `83a`](https://teorth.github.io/optimizationproblems/constants/83a.html) (the Wirsing constant), certifying two explicit 221-decimal-digit rational bounds with
+Combining Wirsing's (1974) positive operator identity and Collatz–Wielandt spectral bracketing with a 260-pole rational approximate eigenfunction, order-180 real Euler–Maclaurin Hurwitz-zeta bounds, and an 860-bit fixed-point integer interval kernel certificate, this Lean 4.36.0 (`Mathlib v4.36.0`) formalization of `ErdosC83a.wirsing_constant_enclosure` for [`teorth/optimizationproblems` constant `83a`](https://teorth.github.io/optimizationproblems/constants/83a.html) (the Wirsing constant) narrows Nisoli's (2026, §5.4) 175-digit certified enclosure by 46 orders of magnitude to two explicit 221-decimal-digit rational bounds with
 
 $$\text{wirsingHi} - \text{wirsingLo} = 10^{-221}$$
 
