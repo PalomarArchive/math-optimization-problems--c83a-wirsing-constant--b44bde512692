@@ -4,36 +4,26 @@ version: "v0.4"
 project:
   name: "221-Digit Two-Sided Spectral and Gauss-Kuzmin Rate Enclosure for the Wirsing Constant"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization of
+    Lean 4.36.0 + Mathlib v4.36.0 formalization of
     ErdosC83a.wirsing_constant_enclosure for teorth/optimizationproblems
-    constant 83a (the Wirsing constant), proving two explicit 221-decimal-digit
-    rational bounds with wirsingHi - wirsingLo = 10^(-221) (narrowing Nisoli's
-    [GKW2026] tighter §5.4 enclosure of width 10^(-175), radius 5 * 10^(-176),
-    by 46 orders of magnitude; Theorem 1.1 of [GKW2026] gives radius 10^(-175),
-    width 2 * 10^(-175)):
-    (1) conditionally, for every already-given C^1([0, 1]) eigenpair
-    (f, -lambda) of the Gauss-Kuzmin-Wirsing transfer operator whose Wirsing
-    derivative ((1 + x) f(x))' is continuous, nonnegative, and not identically
-    zero on [0, 1], wirsingLo < lambda < wirsingHi; and (2) unconditionally,
-    there exist positive constants 0 < K_1 <= K_2 such that
-    K_1 * wirsingLo^n <= sup_{[0, 1]} |r_n| <= K_2 * wirsingHi^n for every
-    natural number n, where r_n(x) = m_n(x) - log(1 + x) / log 2 is the
-    Gauss-Kuzmin distribution error. Eigenpair existence, uniqueness,
-    existence of the asymptotic decay-rate limit, and identification of that
-    limit with the spectral parameter are not formalized here and rely on the
-    classical theory of Wirsing (1974) to interpret these bounds as an
-    enclosure of the classical Wirsing constant. Adapts Wirsing's (1974)
-    positive operator identity and Collatz-Wielandt spectral sandwich from
-    first principles (Wirsing.OperatorIdentity, Wirsing.TransferDerivative),
-    and newly constructs and certifies a 260-pole rational approximate
-    eigenfunction expanded to degree 523 (524 terms, M = 525) around x = 1/2,
-    positivity phi >= 7 via 25-term (degree-24) Horner evaluation on 16
-    subintervals plus certified series tail bounds, self-contained real
-    Euler-Maclaurin bounds up to order 180 for 632 scaled Hurwitz zeta values
-    zeta(s, 11/2), and sharded 860-bit exact fixed-point integer interval
-    arithmetic verified in the Lean 4.36.0 kernel via decide +kernel alongside
-    standard Mathlib analytic proofs, using only standard axioms
-    [propext, Classical.choice, Quot.sound].
+    constant 83a (the Wirsing constant), proving two statements for explicit
+    221-decimal-digit rationals with wirsingHi - wirsingLo = 10^(-221):
+    (1) conditionally, for every eigenpair (f, -lambda) of the GKW transfer
+    operator whose Wirsing derivative ((1 + x) f(x))' is continuous,
+    nonnegative, and not identically zero on [0, 1] (using real-line
+    representatives with HasDerivAt at every point of [0, 1], including both
+    endpoints), wirsingLo < lambda < wirsingHi; and (2) unconditionally, there
+    exist 0 < K_1 <= K_2 such that K_1 * wirsingLo^n <= sup_{[0, 1]} |r_n| <=
+    K_2 * wirsingHi^n for every n in N, where r_n is the Gauss-Kuzmin
+    distribution error. Identifying the enclosed parameter with the classical
+    Wirsing constant C_83 = |lambda_2| uses Wirsing's (1974) spectral theory
+    (eigenpair existence, identification with lambda_2, and spectral
+    simplicity/isolation). The proof adapts Wirsing's positive operator
+    identity and Collatz-Wielandt bracketing and certifies a 260-pole rational
+    approximate eigenfunction using order-180 real Euler-Maclaurin Hurwitz-zeta
+    bounds and 860-bit fixed-point integer interval arithmetic via
+    decide +kernel, using only standard axioms [propext, Classical.choice,
+    Quot.sound].
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -60,17 +50,12 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive mathematical source: introduces the positive Wirsing operator
-      identity ((1 + x) gkwOp f)' = -wirsingOp h, establishes monotonicity and
-      spectral bracketing for the subdominant eigenvalue lambda, and links it
-      to the exponential asymptotic decay rate of the Gauss-Kuzmin distribution
-      error. This formalization proves Wirsing's positive operator identity and
-      Collatz-Wielandt/Gauss-Kuzmin rate sandwich from first principles in
-      Wirsing/OperatorIdentity.lean and Wirsing/TransferDerivative.lean, and
-      newly constructs and formally certifies a 260-pole rational approximate
-      eigenfunction, order-180 real Euler-Maclaurin Hurwitz zeta bounds, and a
-      sharded 860-bit fixed-point integer interval kernel certificate establishing
-      the 221-digit two-sided enclosure wirsingLo < lambda < wirsingHi.
+      Introduces the positive Wirsing operator identity
+      ((1 + x) gkwOp f)' = -wirsingOp h, establishes monotonicity and spectral
+      bracketing for the subdominant eigenvalue lambda, and links it to the
+      asymptotic decay rate of the Gauss-Kuzmin error. This repository adapts
+      the positive operator identity and Collatz-Wielandt/rate-sandwich steps
+      in Wirsing/OperatorIdentity.lean and Wirsing/TransferDerivative.lean.
   - title: "On the relaxation time of Gauss's continued-fraction map. I. The Hilbert space approach (Koopmanism)"
     authors:
       - "Dieter Mayer"
@@ -88,7 +73,7 @@ sources:
     location: "https://arxiv.org/abs/2602.19435"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Cited 175-digit certified spectral enclosure for the Wirsing constant ([GKW2026]), giving radius 10^-175 (width 2 * 10^-175) in Theorem 1.1 and tightening to radius 5 * 10^-176 (width 10^-175) in §5.4; our width 10^-221 narrows the tighter §5.4 interval by 46 orders of magnitude."
+    note: "Certified 175-digit spectral enclosure for the Wirsing constant ([GKW2026]), giving radius 10^-175 (width 2 * 10^-175) in Theorem 1.1 and radius 5 * 10^-176 (width 10^-175) in §5.4, together with spectral isolation, simplicity, and expansion."
   - title: "A precise computation of the Gauss-Kuzmin-Wirsing constant"
     authors:
       - "Keith M. Briggs"
@@ -120,18 +105,19 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete formal proof of ErdosC83a.wirsing_constant_enclosure on Mathlib
-    v4.36.0 using only [propext, Classical.choice, Quot.sound], with zero sorry
-    in the proof development (excluding the Comparator placeholder in
-    Challenge.lean) and zero native_decide. Formally verified: (1) the
+    Proves ErdosC83a.wirsing_constant_enclosure on Mathlib v4.36.0 using only
+    standard axioms [propext, Classical.choice, Quot.sound], with no sorry in
+    Solution.lean or its proof imports (Challenge.lean retains the Comparator
+    placeholder sorry) and no native_decide. The theorem has two parts: (1) a
     conditional eigenvalue enclosure wirsingLo < lambda < wirsingHi for every
-    already-given C^1([0, 1]) GKW eigenpair with continuous nonnegative
-    not-identically-zero Wirsing derivative, and (2) the two-base finite-iterate
-    bounds K_1 * wirsingLo^n <= sup_{[0, 1]} |r_n| <= K_2 * wirsingHi^n for all
-    n in N. Not formalized here (supplied by classical results of Wirsing 1974
-    when interpreting these bounds as enclosing the classical Wirsing constant):
-    existence/uniqueness of the eigenpair, existence of the asymptotic decay-rate
-    limit lim_{n->infty} (sup |r_n|)^(1/n), and its identification with lambda.
+    GKW eigenpair with HasDerivAt-differentiable (1 + x) f(x) on [0, 1] whose
+    derivative is continuous, nonnegative, and not identically zero; and (2)
+    unconditional finite-iterate bounds K_1 * wirsingLo^n <= sup_{[0, 1]} |r_n|
+    <= K_2 * wirsingHi^n for all n in N. The following spectral facts are
+    assumed only in the classical interpretation (from Wirsing 1974): eigenpair
+    existence, identification with the subdominant eigenvalue lambda_2
+    (including spectral simplicity/isolation), and existence of the decay-rate
+    limit lim_{n->infty} (sup |r_n|)^(1/n).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -152,72 +138,65 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline high-precision numerical scripts constructed the 260-pole
-        rational approximate eigenfunction, order-180 Hurwitz-zeta
-        Euler-Maclaurin data, and 860-bit fixed-point integer interval shards
-        under Wirsing/Cert/*.lean (outside the trusted base; every interval and
-        endpoint inequality is checked inside Lean 4.36.0 via decide +kernel).
-        AI assistance drafted and structured the Lean 4.36.0 formalization of
-        the GKW positive-operator identity, Collatz-Wielandt spectral sandwich,
-        Gauss-Kuzmin error rate sandwich, real Euler-Maclaurin remainder
-        bounds, and sharded interval bridge lemmas (using decide +kernel,
-        decide, ring, linarith, nlinarith, field_simp, omega, norm_num,
-        positivity, and simp).
+        Offline numerical scripts generated the 260-pole rational approximate
+        eigenfunction, Euler-Maclaurin tables, and 860-bit interval shards
+        under Wirsing/Cert/*.lean (not bundled; verified inside Lean via
+        decide +kernel). AI assistance helped write the Lean analytic theory
+        and proof scripts.
 
 fidelity:
   divergences: >-
-    Challenge.lean directly defines gkwOp, gaussKuzminDist, and gaussKuzminErr
-    over R using standard Mathlib tsum and Real.log definitions, and proves
-    both (1) the conditional eigenvalue enclosure wirsingLo < lambda < wirsingHi
-    for any already-given C^1([0, 1]) eigenpair with continuous nonnegative
-    not-identically-zero Wirsing derivative, and (2) the two-base finite-iterate
-    bounds K_1 * wirsingLo^n <= sup_{[0, 1]} |r_n| <= K_2 * wirsingHi^n for all
-    n in N. Scope boundary relative to the classical Wirsing (1974) theorem:
-    this formalization does not formalize existence or uniqueness of the GKW
-    eigenpair, existence of the asymptotic decay-rate limit, or the
-    identification of that limit with the spectral parameter lambda (those
-    identifications rely on classical results of Wirsing 1974). Likewise, it
-    does not establish irrationality, transcendence, or algebraic independence
-    of the Wirsing constant. Rather than relying on abstract compact-operator
-    existence alone, the proof exhibits an explicit 260-pole rational test
-    function certified via 860-bit fixed-point interval arithmetic and
-    order-180 real Euler-Maclaurin Hurwitz zeta bounds.
+    Challenge.lean defines gkwOp, gaussKuzminDist, and gaussKuzminErr over R
+    using Mathlib tsum and Real.log. Part 1 uses real-line representatives with
+    HasDerivAt (ordinary two-sided derivatives) at every point of [0, 1],
+    including both endpoints 0 and 1, rather than HasDerivWithinAt. The
+    following spectral facts are assumed only in the classical interpretation
+    connecting the verified bounds to C_83 = |lambda_2| (from Wirsing 1974):
+    existence of the GKW eigenpair, identification with lambda_2 (including
+    spectral simplicity/isolation), and existence of the asymptotic decay-rate
+    limit (note that Part 2 unconditionally places liminf and limsup of
+    (sup |r_n|)^(1/n) inside [wirsingLo, wirsingHi]). The namespace ErdosC83a
+    is a historical identifier preserved for compatibility.
 
 review:
   status: "unreviewed"
   notes: >-
-    Builds cleanly under Lean 4.36.0 and Mathlib v4.36.0 with standard axioms
-    [propext, Classical.choice, Quot.sound] only. No independent human or
-    third-party referee report accompanies this formalization.
+    Built under Lean 4.36.0 and Mathlib v4.36.0 with standard axioms
+    [propext, Classical.choice, Quot.sound] only.
 
 alignment:
   namespace: "ErdosC83a"
   statements:
-    - source: "221-digit spectral and Gauss-Kuzmin rate enclosure for the Wirsing constant (C_83a), adapting the positive-operator framework of Wirsing (1974)"
+    - source: "221-digit conditional spectral and Gauss-Kuzmin rate enclosure (C_83a)"
       lean: "ErdosC83a.wirsing_constant_enclosure"
       module: "Solution"
       status: "proved"
-      note: "Proves both wirsingLo < lam < wirsingHi for C^1 GKW eigenpairs with continuous nonnegative not-identically-zero Wirsing derivative and K_1 * wirsingLo^n <= sup |r_n| <= K_2 * wirsingHi^n."
-    - source: "Wirsing positive operator identity and Collatz-Wielandt spectral sandwich"
+      note: "Proves wirsingLo < lam < wirsingHi for GKW eigenpairs with HasDerivAt-differentiable (1 + x) f(x) and continuous nonnegative not-identically-zero derivative, and K_1 * wirsingLo^n <= sup |r_n| <= K_2 * wirsingHi^n."
+    - source: "Collatz-Wielandt spectral sandwich for wirsingOp"
       lean: "ErdosC83a.collatz_wielandt_eigenvalue"
       module: "Wirsing.OperatorIdentity"
       status: "proved"
-      note: "Proves monotonicity and strict positivity propagation for wirsingOp and two-sided eigenvalue bracketing."
-    - source: "GKW transfer derivative identity and Gauss-Kuzmin error rate sandwich"
+      note: "Proves two-sided eigenvalue bracketing using positivity propagation of wirsingOp (local have arguments hU_int_pos, hex_in_half, hh_all_pos)."
+    - source: "Wirsing positive operator derivative identity"
+      lean: "ErdosC83a.hasDerivAt_one_add_mul_gkwOp"
+      module: "Wirsing.TransferDerivative"
+      status: "proved"
+      note: "Proves ((1 + x) * gkwOp f x)' = -wirsingOp h x on [0, 1] via termwise differentiation."
+    - source: "Finite-iterate Gauss-Kuzmin error rate sandwich"
       lean: "ErdosC83a.gaussKuzminErr_rate_sandwich"
       module: "Wirsing.TransferDerivative"
       status: "proved"
-      note: "Proves ((1 + x) * gkwOp f x)' = -wirsingOp h x and converts wirsingOp brackets into two-sided exponential decay bounds for gaussKuzminErr."
-    - source: "Self-contained real Euler-Maclaurin expansion for Hurwitz zeta"
+      note: "Converts pointwise wirsingOp brackets into two-sided exponential decay bounds for sup_{[0, 1]} |r_n|."
+    - source: "Real Euler-Maclaurin expansion for Hurwitz zeta"
       lean: "ErdosC83a.hurwitzZeta_euler_maclaurin"
       module: "Wirsing.EulerMaclaurin"
       status: "proved"
-      note: "Proves order-2R real Euler-Maclaurin remainder bounds using Mathlib Bernoulli polynomials (evaluated up to order 180 across 632 scaled Hurwitz zeta shards)."
-    - source: "860-bit sharded kernel interval certificate and master discharge"
+      note: "Proves order-2R real Euler-Maclaurin remainder bounds using Mathlib Bernoulli polynomials (evaluated up to order 180 for 632 scaled Hurwitz zeta enclosures distributed across 14 shards, Zeta0..Zeta13)."
+    - source: "860-bit sharded kernel interval certificate discharge"
       lean: "ErdosC83a.master_cert_discharge"
       module: "Wirsing.TailAssembly"
       status: "proved"
-      note: "Combines the 260-pole rational ansatz (degree-523 / 524-term Taylor expansion), 25-term (degree-24) Horner positivity on 16 subintervals (phi >= 7), Hurwitz zeta tail shards (P = 360, mTail = 270), and integer endpoint checks via decide +kernel."
+      note: "Combines the 260-pole rational ansatz (degree-523 / 524-term Taylor expansion), 25-term (degree-24) Horner positivity on 16 subintervals (phi >= 7), and Hurwitz zeta tail shards (P = 360, mTail = 270); strict integer endpoint checks lo_endpoint_ok and hi_endpoint_ok are discharged in Wirsing.Cert.Final."
 
 acknowledgements: >-
   Built on Lean 4.36.0 and Mathlib v4.36.0. Adapts the positive operator
