@@ -5,6 +5,7 @@ public import Wirsing.Cert.Mac0
 public import Wirsing.Cert.Mac1
 public import Wirsing.Cert.Mac2
 public import Wirsing.Cert.Mac3
+import Wirsing.Cert.GkwPoles6
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import Wirsing.Cert.PhiPoles0
 public import Wirsing.Cert.PhiPoles1
 public import Wirsing.Cert.PhiPoles2
 public import Wirsing.Cert.PhiPoles3
+import Wirsing.Cert.GkwPoles7
 
 @[expose] public section
 

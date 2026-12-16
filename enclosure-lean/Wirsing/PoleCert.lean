@@ -2,6 +2,7 @@ module
 
 public import Wirsing.FixedPointIv
 public import Wirsing.PoleAnalytic
+import Wirsing.OperatorIdentity
 
 @[expose] public section
 

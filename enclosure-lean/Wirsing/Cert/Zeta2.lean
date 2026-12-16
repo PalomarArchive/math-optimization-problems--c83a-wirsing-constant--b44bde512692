@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.Cert.Bernoulli
+import Wirsing.Cert.Zeta0
 
 @[expose] public section
 

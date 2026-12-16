@@ -4,6 +4,7 @@ public import Wirsing.Cert.Poles0
 public import Wirsing.Cert.Poles1
 public import Wirsing.Cert.Poles2
 public import Wirsing.Cert.Poles3
+import Wirsing.Cert.Mac3
 
 @[expose] public section
 

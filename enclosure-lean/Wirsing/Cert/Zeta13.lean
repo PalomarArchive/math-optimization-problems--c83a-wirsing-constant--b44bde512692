@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.Cert.Bernoulli
+import Wirsing.Cert.GkwPolesAll
 
 @[expose] public section
 

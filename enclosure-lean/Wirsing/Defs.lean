@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+import Wirsing.FixedPointIv
 
 @[expose] public section
 

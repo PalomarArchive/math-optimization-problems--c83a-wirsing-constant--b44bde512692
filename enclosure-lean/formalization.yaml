@@ -97,6 +97,15 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "High-precision non-certified numerical computation of the Gauss-Kuzmin-Wirsing constant."
+  - title: "An unconditional 344-digit enclosure of the Wirsing constant"
+    authors:
+      - "Manan Gupta"
+    id: "https://github.com/mnn31/wirsing-83a/tree/212ca18a95e4cf122687bfb8c2548a0ffe591c30"
+    type: "other"
+    location: "https://github.com/mnn31/wirsing-83a/tree/212ca18a95e4cf122687bfb8c2548a0ffe591c30"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Subsequent tighter unrefereed starred candidate [GuptaC832026] giving a 344-digit two-sided enclosure (width 81898 * 10^-349 < 10^-344, 14 December 2026)."
   - title: "Optimization Problems: Constant 83a (The Wirsing Constant)"
     contributors:
       - name: "Terence Tao"
@@ -105,7 +114,7 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/83a.md"
     relationship: "background"
-    note: "Public problem table cataloging certified bounds on the Wirsing constant C_83a."
+    note: "Public problem table cataloging certified bounds on the Wirsing constant C_83a, including unstarred [GKW2026] (175 digits) and subsequent starred candidate [GuptaC832026] (344 digits*)."
 
 related_formalizations: []
 

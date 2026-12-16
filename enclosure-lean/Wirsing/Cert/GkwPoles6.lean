@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.Cert.Data
+import Wirsing.Cert.PhiPoles2
 
 @[expose] public section
 

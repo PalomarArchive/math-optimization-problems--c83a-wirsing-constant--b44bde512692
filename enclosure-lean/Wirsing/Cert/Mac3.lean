@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.Cert.Poles3
+import Wirsing.Cert.Mac1
 
 @[expose] public section
 

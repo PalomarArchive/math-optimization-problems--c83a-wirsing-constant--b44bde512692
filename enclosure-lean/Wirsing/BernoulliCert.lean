@@ -2,6 +2,7 @@ module
 
 public import Wirsing.FixedPointIv
 public import Wirsing.EulerMaclaurin
+import Wirsing.PoleCert
 
 @[expose] public section
 

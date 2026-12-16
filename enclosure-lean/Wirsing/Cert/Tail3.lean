@@ -2,6 +2,7 @@ module
 
 public import Wirsing.Cert.ZetaAll
 public import Wirsing.Cert.MacAll
+import Wirsing.Cert.Tail1
 
 @[expose] public section
 

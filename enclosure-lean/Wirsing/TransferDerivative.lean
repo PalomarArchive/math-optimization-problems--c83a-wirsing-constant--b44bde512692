@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.OperatorIdentity
+import Wirsing.EulerMaclaurin
 
 @[expose] public section
 

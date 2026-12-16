@@ -8,6 +8,7 @@ public import Wirsing.Cert.GkwPoles4
 public import Wirsing.Cert.GkwPoles5
 public import Wirsing.Cert.GkwPoles6
 public import Wirsing.Cert.GkwPoles7
+import Wirsing.Cert.Bernoulli
 
 @[expose] public section
 

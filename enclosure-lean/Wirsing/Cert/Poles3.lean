@@ -1,6 +1,7 @@
 module
 
 public import Wirsing.ShardCombine
+import Wirsing.Cert.Poles1
 
 @[expose] public section
 
