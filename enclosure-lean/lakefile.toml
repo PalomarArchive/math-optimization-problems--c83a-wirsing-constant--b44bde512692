@@ -6,7 +6,6 @@ defaultTargets = ["Challenge", "Solution", "AxiomAudit"]
 [leanOptions]
 pp.unicode.fun = true
 relaxedAutoImplicit = false
-weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
 [[require]]
